@@ -88,7 +88,9 @@ def plot_reliability(sig_report: dict, title: str, path: Path) -> None:
     bins = sig_report["bins"]
     x = [b["mean_conf"] for b in bins]
     y = [b["accuracy"] for b in bins]
-    err = [[b["accuracy"] - b["ci_low"] for b in bins], [b["ci_high"] - b["accuracy"] for b in bins]]
+    # Clip at 0: rounding in the Wilson bounds can leave ci_high a hair below accuracy (e.g. a bin at 1.0),
+    # which matplotlib rejects as a negative error bar.
+    err = [[max(0.0, b["accuracy"] - b["ci_low"]) for b in bins], [max(0.0, b["ci_high"] - b["accuracy"]) for b in bins]]
     lo = min(min(x), min(b["ci_low"] for b in bins), 0.0)
     fig, ax = plt.subplots(figsize=(5.2, 5.2), dpi=150)
     ax.plot([lo, 1], [lo, 1], color="#999999", lw=1, ls="--", label="perfect calibration")
