@@ -42,9 +42,10 @@ Results were sent to Strands on 16 November 2026 (strands-labs/strands-decider i
 
 ## Files
 
-- `strands_v19_banking77_raw.jsonl`, `strands_v2610_banking77_raw.jsonl`: every response, 3,080 each
-- `strands_v19_clinc_oos_raw.jsonl`, `strands_v2610_clinc_oos_raw.jsonl`: out of scope responses
+- `strands_v19_banking77_raw.jsonl.gz`, `strands_v2610_banking77_raw.jsonl.gz`: every response, 3,080 each (gzipped JSONL)
+- `strands_v19_clinc_oos_raw.jsonl.gz`, `strands_v2610_clinc_oos_raw.jsonl.gz`: out of scope responses (gzipped JSONL)
+- `strands_v*_run_meta.json`: model revision, hardware and run time
 - `strands_v*_report.json`: full scored output
-- `reliability_*.png`: reliability charts with 95% Wilson intervals
+- `strands_v*_reliability_*.png`: reliability charts with 95% Wilson intervals
 - `strands_review.json`: verdict for every confident mistake
 - Scoring code: `jevcal/jevcal/score.py` in this repository
