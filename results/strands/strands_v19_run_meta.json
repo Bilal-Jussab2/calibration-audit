@@ -1,0 +1,10 @@
+{
+ "checkpoint": [
+  "StrandsAgents/strands-decider-2B-hobson-v19",
+  "bb282d786bc251fd4e3068de3ada9ddbb38127cd"
+ ],
+ "prereg_commit": "f9ec718690dc9753974fe728217e482ec5022d9c",
+ "device": "cuda",
+ "python": "3.13.16",
+ "platform": "Linux-6.18.55+-x86_64-with-glibc2.39"
+}

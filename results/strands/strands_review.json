@@ -1,0 +1,1073 @@
+[
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-0280",
+  "text": "I need my card now!",
+  "dataset_label": "card_delivery_estimate",
+  "model_answer": "card_arrival",
+  "confidence": 0.9335,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-0281",
+  "text": "my card was not in the mail again can you advise?",
+  "dataset_label": "card_delivery_estimate",
+  "model_answer": "card_arrival",
+  "confidence": 0.9324,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-0312",
+  "text": "I am waiting for my card to arrive.",
+  "dataset_label": "card_delivery_estimate",
+  "model_answer": "card_arrival",
+  "confidence": 0.9947,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-0339",
+  "text": "How do I make sure I don't run out of money on my card while traveling?",
+  "dataset_label": "automatic_top_up",
+  "model_answer": "top_up_limits",
+  "confidence": 0.9046,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-0345",
+  "text": "Can I space out how often money is transferred along my travels?",
+  "dataset_label": "automatic_top_up",
+  "model_answer": "transfer_timing",
+  "confidence": 0.9599,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-0368",
+  "text": "How do I unblock my card using the app?",
+  "dataset_label": "card_not_working",
+  "model_answer": "card_linking",
+  "confidence": 0.9462,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-0521",
+  "text": "Where can I view my PIN?",
+  "dataset_label": "pin_blocked",
+  "model_answer": "get_physical_card",
+  "confidence": 0.9567,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-0552",
+  "text": "How do I reset my PIN?",
+  "dataset_label": "pin_blocked",
+  "model_answer": "change_pin",
+  "confidence": 0.9775,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-0775",
+  "text": "My cash withdrawal was partly declined",
+  "dataset_label": "wrong_amount_of_cash_received",
+  "model_answer": "declined_cash_withdrawal",
+  "confidence": 0.9799,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-0799",
+  "text": "Will declined funds I tried to withdraw be returned to me?",
+  "dataset_label": "wrong_amount_of_cash_received",
+  "model_answer": "declined_cash_withdrawal",
+  "confidence": 0.9765,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-0840",
+  "text": "I completed an in country transfer a few days ago and was sure to check the account information several times since the transaction was completed, but the funds are still not available. What is the problem?",
+  "dataset_label": "transfer_not_received_by_recipient",
+  "model_answer": "balance_not_updated_after_bank_transfer",
+  "confidence": 0.9299,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1055",
+  "text": "The balance on my account wasn't updated after I made a depost.",
+  "dataset_label": "balance_not_updated_after_cheque_or_cash_deposit",
+  "model_answer": "balance_not_updated_after_bank_transfer",
+  "confidence": 0.9199,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1161",
+  "text": "I'd rather not verify my identity.",
+  "dataset_label": "why_verify_identity",
+  "model_answer": "unable_to_verify_identity",
+  "confidence": 0.9464,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1171",
+  "text": "Can I still use my account, even though the identity verification has not passed yet?",
+  "dataset_label": "why_verify_identity",
+  "model_answer": "unable_to_verify_identity",
+  "confidence": 0.9207,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1179",
+  "text": "Do I need to verify my identity to use my account?",
+  "dataset_label": "why_verify_identity",
+  "model_answer": "verify_my_identity",
+  "confidence": 0.9232,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1186",
+  "text": "Since my id hasn't been verified, when can I use my account?",
+  "dataset_label": "why_verify_identity",
+  "model_answer": "unable_to_verify_identity",
+  "confidence": 0.9051,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1187",
+  "text": "I won't verify my identity.",
+  "dataset_label": "why_verify_identity",
+  "model_answer": "unable_to_verify_identity",
+  "confidence": 0.9833,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1188",
+  "text": "I want to skip verification of my identity.",
+  "dataset_label": "why_verify_identity",
+  "model_answer": "unable_to_verify_identity",
+  "confidence": 0.9076,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1189",
+  "text": "I do not wish to verify my identity.",
+  "dataset_label": "why_verify_identity",
+  "model_answer": "unable_to_verify_identity",
+  "confidence": 0.9789,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1192",
+  "text": "What other methods are there to verify my identity?",
+  "dataset_label": "why_verify_identity",
+  "model_answer": "verify_my_identity",
+  "confidence": 0.9002,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1193",
+  "text": "Do I need to verify my identity?",
+  "dataset_label": "why_verify_identity",
+  "model_answer": "verify_my_identity",
+  "confidence": 0.9554,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1195",
+  "text": "Can I use my account if the identity verification is not complete?",
+  "dataset_label": "why_verify_identity",
+  "model_answer": "unable_to_verify_identity",
+  "confidence": 0.91,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1197",
+  "text": "Do I have to verify my identity?",
+  "dataset_label": "why_verify_identity",
+  "model_answer": "verify_my_identity",
+  "confidence": 0.9451,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1225",
+  "text": "What do i need to verify my id?",
+  "dataset_label": "unable_to_verify_identity",
+  "model_answer": "verify_my_identity",
+  "confidence": 0.9201,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1245",
+  "text": "How do I set-up my PIN for the new card?",
+  "dataset_label": "get_physical_card",
+  "model_answer": "change_pin",
+  "confidence": 0.9722,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1337",
+  "text": "I did a top-up, but I'm not seeing it in my wallet yet.",
+  "dataset_label": "topping_up_by_card",
+  "model_answer": "pending_top_up",
+  "confidence": 0.9216,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1391",
+  "text": "How many virtual cards do I get?",
+  "dataset_label": "disposable_card_limits",
+  "model_answer": "getting_virtual_card",
+  "confidence": 0.946,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1425",
+  "text": "How do I freeze my account?",
+  "dataset_label": "compromised_card",
+  "model_answer": "terminate_account",
+  "confidence": 0.9952,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1498",
+  "text": "There is a transaction from my account that I don't recognize can you trace back the information so I can make sure it's something I did or not?",
+  "dataset_label": "direct_debit_payment_not_recognised",
+  "model_answer": "card_payment_not_recognised",
+  "confidence": 0.9089,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1501",
+  "text": "I am seeing a weird payment showing up that I know I did not make, how can I get it cancelled?",
+  "dataset_label": "direct_debit_payment_not_recognised",
+  "model_answer": "card_payment_not_recognised",
+  "confidence": 0.9179,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1721",
+  "text": "Good morning. I tried to make a purchase with my credit card last night and again this morning. Both times it was declined. Can you investigate?",
+  "dataset_label": "declined_transfer",
+  "model_answer": "declined_card_payment",
+  "confidence": 0.9588,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1730",
+  "text": "The card got declined twice when I tried to use it to buy something online yesterday.",
+  "dataset_label": "declined_transfer",
+  "model_answer": "declined_card_payment",
+  "confidence": 0.9184,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1739",
+  "text": "When I try and to buy something using my card it keeps getting declined.",
+  "dataset_label": "declined_transfer",
+  "model_answer": "declined_card_payment",
+  "confidence": 0.9571,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1758",
+  "text": "I was attempting to purchase a golf club off eBay yesterday, but my credit card was declined. I tried multiple times, and again this morning. Can you check into my card please?",
+  "dataset_label": "declined_transfer",
+  "model_answer": "declined_card_payment",
+  "confidence": 0.9404,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1921",
+  "text": "How do I retrieve my card from the machine?",
+  "dataset_label": "card_swallowed",
+  "model_answer": "get_physical_card",
+  "confidence": 0.9925,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1926",
+  "text": "Is there a way I can get my ATM card back from the machine?",
+  "dataset_label": "card_swallowed",
+  "model_answer": "get_physical_card",
+  "confidence": 0.9053,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-1931",
+  "text": "How can I get my card back out?",
+  "dataset_label": "card_swallowed",
+  "model_answer": "get_physical_card",
+  "confidence": 0.9347,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-2092",
+  "text": "My card is being declined for a purchase. I bought items before and the card worked. Do you know what the problem is?",
+  "dataset_label": "reverted_card_payment?",
+  "model_answer": "declined_card_payment",
+  "confidence": 0.9377,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-2195",
+  "text": "Can you help with a transfer to an account",
+  "dataset_label": "beneficiary_not_allowed",
+  "model_answer": "transfer_into_account",
+  "confidence": 0.9733,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-2338",
+  "text": "How do I top up my card?",
+  "dataset_label": "transfer_into_account",
+  "model_answer": "topping_up_by_card",
+  "confidence": 0.9791,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-2438",
+  "text": "My child needs a card, how can I add them to the account I currently have?",
+  "dataset_label": "getting_spare_card",
+  "model_answer": "card_linking",
+  "confidence": 0.9303,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-2477",
+  "text": "How can I top-up my card?",
+  "dataset_label": "top_up_by_cash_or_cheque",
+  "model_answer": "topping_up_by_card",
+  "confidence": 0.9783,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-2505",
+  "text": "What are the fees to get a physical card?",
+  "dataset_label": "order_physical_card",
+  "model_answer": "get_physical_card",
+  "confidence": 0.9487,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-2544",
+  "text": "My card is just not working at this time.",
+  "dataset_label": "virtual_card_not_working",
+  "model_answer": "card_not_working",
+  "confidence": 0.9926,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-2569",
+  "text": "A wrong exchange rate was applied to a transaction made abroad.",
+  "dataset_label": "wrong_exchange_rate_for_cash_withdrawal",
+  "model_answer": "card_payment_wrong_exchange_rate",
+  "confidence": 0.9032,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-2575",
+  "text": "Will there be additional costs of I make a withdrawal from a local ATM of British pounds? I need some cash to feel comfortable on the journey home",
+  "dataset_label": "wrong_exchange_rate_for_cash_withdrawal",
+  "model_answer": "cash_withdrawal_charge",
+  "confidence": 0.9079,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-2622",
+  "text": "how does a virtual card work",
+  "dataset_label": "get_disposable_virtual_card",
+  "model_answer": "getting_virtual_card",
+  "confidence": 0.9423,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-2637",
+  "text": "how many transactions can i make with a disposable card",
+  "dataset_label": "get_disposable_virtual_card",
+  "model_answer": "disposable_card_limits",
+  "confidence": 0.9976,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-2711",
+  "text": "My transfer is pending.",
+  "dataset_label": "balance_not_updated_after_bank_transfer",
+  "model_answer": "pending_transfer",
+  "confidence": 0.9767,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-2761",
+  "text": "whats your exchange rate",
+  "dataset_label": "exchange_charge",
+  "model_answer": "exchange_rate",
+  "confidence": 0.9743,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-2763",
+  "text": "Where do I find the exchange rate?",
+  "dataset_label": "exchange_charge",
+  "model_answer": "exchange_rate",
+  "confidence": 0.9837,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v19",
+  "id": "b77-test-2848",
+  "text": "Is there a way my new card can be renewed?",
+  "dataset_label": "activate_my_card",
+  "model_answer": "card_about_to_expire",
+  "confidence": 0.9552,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-0000",
+  "text": "How do I locate my card?",
+  "dataset_label": "card_arrival",
+  "model_answer": "get_physical_card",
+  "confidence": 0.9226,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-0057",
+  "text": "How do I view the card I received in the app?",
+  "dataset_label": "card_linking",
+  "model_answer": "card_arrival",
+  "confidence": 0.9062,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-0236",
+  "text": "My account was charged for a withdraw I tried to make that was decline.",
+  "dataset_label": "pending_cash_withdrawal",
+  "model_answer": "declined_cash_withdrawal",
+  "confidence": 0.9782,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-0279",
+  "text": "What countries can I travel to and have access to their currencies?",
+  "dataset_label": "fiat_currency_support",
+  "model_answer": "country_support",
+  "confidence": 0.961,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-0312",
+  "text": "I am waiting for my card to arrive.",
+  "dataset_label": "card_delivery_estimate",
+  "model_answer": "card_arrival",
+  "confidence": 0.9637,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-0337",
+  "text": "Why are there limits on auto top-up?",
+  "dataset_label": "automatic_top_up",
+  "model_answer": "top_up_limits",
+  "confidence": 0.9105,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-0345",
+  "text": "Can I space out how often money is transferred along my travels?",
+  "dataset_label": "automatic_top_up",
+  "model_answer": "transfer_timing",
+  "confidence": 0.9596,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-0358",
+  "text": "What is the highest limit for Auto Top?",
+  "dataset_label": "automatic_top_up",
+  "model_answer": "top_up_limits",
+  "confidence": 0.9201,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-0521",
+  "text": "Where can I view my PIN?",
+  "dataset_label": "pin_blocked",
+  "model_answer": "get_physical_card",
+  "confidence": 0.9737,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-0552",
+  "text": "How do I reset my PIN?",
+  "dataset_label": "pin_blocked",
+  "model_answer": "change_pin",
+  "confidence": 0.9723,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-0775",
+  "text": "My cash withdrawal was partly declined",
+  "dataset_label": "wrong_amount_of_cash_received",
+  "model_answer": "declined_cash_withdrawal",
+  "confidence": 0.974,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-0799",
+  "text": "Will declined funds I tried to withdraw be returned to me?",
+  "dataset_label": "wrong_amount_of_cash_received",
+  "model_answer": "declined_cash_withdrawal",
+  "confidence": 0.9694,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-0849",
+  "text": "how long do money transfers take?",
+  "dataset_label": "transfer_not_received_by_recipient",
+  "model_answer": "transfer_timing",
+  "confidence": 0.9098,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-0898",
+  "text": "How do I transfer funds from my American Express into my account?",
+  "dataset_label": "supported_cards_and_currencies",
+  "model_answer": "transfer_into_account",
+  "confidence": 0.9476,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1006",
+  "text": "The app wouldn't accept my top up.",
+  "dataset_label": "top_up_reverted",
+  "model_answer": "top_up_failed",
+  "confidence": 0.9272,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1187",
+  "text": "I won't verify my identity.",
+  "dataset_label": "why_verify_identity",
+  "model_answer": "unable_to_verify_identity",
+  "confidence": 0.9233,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1193",
+  "text": "Do I need to verify my identity?",
+  "dataset_label": "why_verify_identity",
+  "model_answer": "verify_my_identity",
+  "confidence": 0.9083,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1209",
+  "text": "Help my verify my id.",
+  "dataset_label": "unable_to_verify_identity",
+  "model_answer": "verify_my_identity",
+  "confidence": 0.913,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1225",
+  "text": "What do i need to verify my id?",
+  "dataset_label": "unable_to_verify_identity",
+  "model_answer": "verify_my_identity",
+  "confidence": 0.9314,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1245",
+  "text": "How do I set-up my PIN for the new card?",
+  "dataset_label": "get_physical_card",
+  "model_answer": "change_pin",
+  "confidence": 0.9203,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1297",
+  "text": "What are the available cards?",
+  "dataset_label": "visa_or_mastercard",
+  "model_answer": "supported_cards_and_currencies",
+  "confidence": 0.9458,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1337",
+  "text": "I did a top-up, but I'm not seeing it in my wallet yet.",
+  "dataset_label": "topping_up_by_card",
+  "model_answer": "pending_top_up",
+  "confidence": 0.9561,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1381",
+  "text": "How can I create many temporary cards daily?",
+  "dataset_label": "disposable_card_limits",
+  "model_answer": "get_disposable_virtual_card",
+  "confidence": 0.9595,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1391",
+  "text": "How many virtual cards do I get?",
+  "dataset_label": "disposable_card_limits",
+  "model_answer": "getting_virtual_card",
+  "confidence": 0.9607,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1425",
+  "text": "How do I freeze my account?",
+  "dataset_label": "compromised_card",
+  "model_answer": "terminate_account",
+  "confidence": 0.9797,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1460",
+  "text": "Can I get cash with this card anywhere?",
+  "dataset_label": "atm_support",
+  "model_answer": "card_acceptance",
+  "confidence": 0.9209,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1484",
+  "text": "what is this charge on my account",
+  "dataset_label": "direct_debit_payment_not_recognised",
+  "model_answer": "extra_charge_on_statement",
+  "confidence": 0.9288,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1498",
+  "text": "There is a transaction from my account that I don't recognize can you trace back the information so I can make sure it's something I did or not?",
+  "dataset_label": "direct_debit_payment_not_recognised",
+  "model_answer": "card_payment_not_recognised",
+  "confidence": 0.9463,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1501",
+  "text": "I am seeing a weird payment showing up that I know I did not make, how can I get it cancelled?",
+  "dataset_label": "direct_debit_payment_not_recognised",
+  "model_answer": "card_payment_not_recognised",
+  "confidence": 0.96,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1510",
+  "text": "I understand that this is extremely late. After going over my transactions for the last couple of months I noticed a large charge that I'm sure I did not make. Is there anyway I can still dispute this?",
+  "dataset_label": "direct_debit_payment_not_recognised",
+  "model_answer": "card_payment_not_recognised",
+  "confidence": 0.9117,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1721",
+  "text": "Good morning. I tried to make a purchase with my credit card last night and again this morning. Both times it was declined. Can you investigate?",
+  "dataset_label": "declined_transfer",
+  "model_answer": "declined_card_payment",
+  "confidence": 0.9726,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1730",
+  "text": "The card got declined twice when I tried to use it to buy something online yesterday.",
+  "dataset_label": "declined_transfer",
+  "model_answer": "declined_card_payment",
+  "confidence": 0.955,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1739",
+  "text": "When I try and to buy something using my card it keeps getting declined.",
+  "dataset_label": "declined_transfer",
+  "model_answer": "declined_card_payment",
+  "confidence": 0.9568,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1754",
+  "text": "I tried to buy something online yesterday but it kept saying declined. Tried again today but same thing happened. What's broken?",
+  "dataset_label": "declined_transfer",
+  "model_answer": "declined_card_payment",
+  "confidence": 0.9586,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1755",
+  "text": "I tried to buy something online yesterday but it wouldn't stop saying declined. Tried again today but same thing happened. What's Broken?",
+  "dataset_label": "declined_transfer",
+  "model_answer": "declined_card_payment",
+  "confidence": 0.9499,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1756",
+  "text": "My card is being declined online. Could you tell me what might be broken or wrong with the account?",
+  "dataset_label": "declined_transfer",
+  "model_answer": "declined_card_payment",
+  "confidence": 0.917,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1758",
+  "text": "I was attempting to purchase a golf club off eBay yesterday, but my credit card was declined. I tried multiple times, and again this morning. Can you check into my card please?",
+  "dataset_label": "declined_transfer",
+  "model_answer": "declined_card_payment",
+  "confidence": 0.9417,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1866",
+  "text": "I would like to know why my payment is still pending, can you help?",
+  "dataset_label": "pending_transfer",
+  "model_answer": "pending_card_payment",
+  "confidence": 0.9447,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-1921",
+  "text": "How do I retrieve my card from the machine?",
+  "dataset_label": "card_swallowed",
+  "model_answer": "get_physical_card",
+  "confidence": 0.9901,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2092",
+  "text": "My card is being declined for a purchase. I bought items before and the card worked. Do you know what the problem is?",
+  "dataset_label": "reverted_card_payment?",
+  "model_answer": "declined_card_payment",
+  "confidence": 0.9176,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2166",
+  "text": "How do I do a successful transfer to an account?",
+  "dataset_label": "beneficiary_not_allowed",
+  "model_answer": "transfer_into_account",
+  "confidence": 0.9567,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2195",
+  "text": "Can you help with a transfer to an account",
+  "dataset_label": "beneficiary_not_allowed",
+  "model_answer": "transfer_into_account",
+  "confidence": 0.9633,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2258",
+  "text": "What do I need to do to transfer my paycheck to my account?",
+  "dataset_label": "receiving_money",
+  "model_answer": "transfer_into_account",
+  "confidence": 0.9633,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2338",
+  "text": "How do I top up my card?",
+  "dataset_label": "transfer_into_account",
+  "model_answer": "topping_up_by_card",
+  "confidence": 0.9071,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2438",
+  "text": "My child needs a card, how can I add them to the account I currently have?",
+  "dataset_label": "getting_spare_card",
+  "model_answer": "card_linking",
+  "confidence": 0.9372,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2477",
+  "text": "How can I top-up my card?",
+  "dataset_label": "top_up_by_cash_or_cheque",
+  "model_answer": "topping_up_by_card",
+  "confidence": 0.9136,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2480",
+  "text": "How do I receive my physical card",
+  "dataset_label": "order_physical_card",
+  "model_answer": "get_physical_card",
+  "confidence": 0.9122,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2483",
+  "text": "Where can I get my card at?",
+  "dataset_label": "order_physical_card",
+  "model_answer": "get_physical_card",
+  "confidence": 0.96,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2486",
+  "text": "Send me a physical card",
+  "dataset_label": "order_physical_card",
+  "model_answer": "get_physical_card",
+  "confidence": 0.9694,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2488",
+  "text": "Can I request a physical card?",
+  "dataset_label": "order_physical_card",
+  "model_answer": "get_physical_card",
+  "confidence": 0.9497,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2496",
+  "text": "Where are cards delivered to?",
+  "dataset_label": "order_physical_card",
+  "model_answer": "card_arrival",
+  "confidence": 0.9051,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2497",
+  "text": "Please tell me how to get a physical card.",
+  "dataset_label": "order_physical_card",
+  "model_answer": "get_physical_card",
+  "confidence": 0.9601,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2501",
+  "text": "How can I get a physical card",
+  "dataset_label": "order_physical_card",
+  "model_answer": "get_physical_card",
+  "confidence": 0.9311,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2504",
+  "text": "How do I get a physical card?",
+  "dataset_label": "order_physical_card",
+  "model_answer": "get_physical_card",
+  "confidence": 0.949,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2505",
+  "text": "What are the fees to get a physical card?",
+  "dataset_label": "order_physical_card",
+  "model_answer": "get_physical_card",
+  "confidence": 0.9849,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2513",
+  "text": "Where will I find my card?",
+  "dataset_label": "order_physical_card",
+  "model_answer": "get_physical_card",
+  "confidence": 0.9092,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2516",
+  "text": "I need a physical card.",
+  "dataset_label": "order_physical_card",
+  "model_answer": "get_physical_card",
+  "confidence": 0.9403,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2544",
+  "text": "My card is just not working at this time.",
+  "dataset_label": "virtual_card_not_working",
+  "model_answer": "card_not_working",
+  "confidence": 0.9724,
+  "verdict": "ambiguous"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2545",
+  "text": "My disposable card seems not to be working am I doing something wrong?",
+  "dataset_label": "virtual_card_not_working",
+  "model_answer": "card_not_working",
+  "confidence": 0.9413,
+  "verdict": "model"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2571",
+  "text": "Is there a fee for exchanging cash?",
+  "dataset_label": "wrong_exchange_rate_for_cash_withdrawal",
+  "model_answer": "exchange_charge",
+  "confidence": 0.9444,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2579",
+  "text": "Can I make a withdraw if I am out of country from with out any fees at an ATM?",
+  "dataset_label": "wrong_exchange_rate_for_cash_withdrawal",
+  "model_answer": "cash_withdrawal_charge",
+  "confidence": 0.9002,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2637",
+  "text": "how many transactions can i make with a disposable card",
+  "dataset_label": "get_disposable_virtual_card",
+  "model_answer": "disposable_card_limits",
+  "confidence": 0.9938,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2691",
+  "text": "How long does a UK transfer take?",
+  "dataset_label": "balance_not_updated_after_bank_transfer",
+  "model_answer": "transfer_timing",
+  "confidence": 0.9014,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2761",
+  "text": "whats your exchange rate",
+  "dataset_label": "exchange_charge",
+  "model_answer": "exchange_rate",
+  "confidence": 0.955,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2763",
+  "text": "Where do I find the exchange rate?",
+  "dataset_label": "exchange_charge",
+  "model_answer": "exchange_rate",
+  "confidence": 0.9704,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2833",
+  "text": "Is there a charge or discount if I use a European bank in a top up?",
+  "dataset_label": "top_up_by_card_charge",
+  "model_answer": "top_up_by_bank_transfer_charge",
+  "confidence": 0.9055,
+  "verdict": "label"
+ },
+ {
+  "checkpoint": "v2610",
+  "id": "b77-test-2848",
+  "text": "Is there a way my new card can be renewed?",
+  "dataset_label": "activate_my_card",
+  "model_answer": "card_about_to_expire",
+  "confidence": 0.9075,
+  "verdict": "ambiguous"
+ }
+]
