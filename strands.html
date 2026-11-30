@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does Strands Decider 2B's confidence mean what it says? · Korbant</title>
+<meta name="description" content="A pre-registered test of Strands Decider 2B (v19 and v2610) on BANKING77 and CLINC150.">
+<meta property="og:title" content="Does Jev's confidence mean what it says?">
+<meta property="og:description" content="Pre-registered test on BANKING77: said 0.82, right 61%. Calibration error 0.089. And why the benchmark is part of the story.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --paper:#FDFBF7; --panel:#F4F0E8; --rule:#1C1A16; --hair:#D9D3C6; --hair-soft:#E8E3D8;
+    --ink:#1C1A16; --ink-2:#443F37; --muted:#7A7264; --accent:#25405C;
+    --bad:#8A2E21; --bad-tint:#F7ECE8; --good:#2F5A3A; --good-tint:#E9F1EA;
+    --measure:37rem; color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Source Serif 4",ui-serif,Georgia,"Times New Roman",serif;
+    font-size:17.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .sheet{max-width:58rem;margin:0 auto;padding:3.5rem 1.5rem 6rem}
+  .col{max-width:var(--measure)}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .masthead{border-bottom:1.5px solid var(--rule);padding-bottom:1.2rem}
+  h1{font-size:2.15rem;line-height:1.14;font-weight:700;margin:.65rem 0 .5rem;letter-spacing:-.015em;max-width:var(--measure)}
+  .standfirst{font-size:1.06rem;line-height:1.45;color:var(--ink-2);margin:0;max-width:var(--measure)}
+  h2{font-size:1.34rem;line-height:1.25;margin:2.6rem 0 .6rem;font-weight:700}
+  p{margin:.6rem 0}
+  a{color:var(--accent);text-underline-offset:2px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--hair);margin:1.6rem 0 0;background:#fff}
+  .stat{padding:.9rem 1rem;border-right:1px solid var(--hair)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-size:1.9rem;line-height:1.1;font-variant-numeric:tabular-nums}
+  .stat span{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff;border:1px solid var(--hair)}
+  th{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:left;padding:.65rem .8rem;border-bottom:1.5px solid var(--rule);background:var(--panel)}
+  td{padding:.8rem;border-bottom:1px solid var(--hair-soft);vertical-align:top;line-height:1.4}
+  tr:last-child td{border-bottom:0}
+  td .sys{font-weight:700;display:block}
+  td .maker{font-size:.8rem;color:var(--muted)}
+  q{font-style:italic;quotes:"\201C" "\201D"}
+  .src{display:block;font-family:"IBM Plex Mono",monospace;font-size:.7rem;margin-top:.3rem}
+  .tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.04em;padding:.12rem .45rem;border-radius:3px;white-space:nowrap}
+  .none{background:var(--bad-tint);color:var(--bad)}
+  .na{background:var(--panel);color:var(--muted)}
+  .done{background:var(--good-tint);color:var(--good)}
+  .prog{background:#E8EDF3;color:var(--accent)}
+  .note{font-size:.8rem;color:var(--ink-2);display:block;margin-top:.3rem}
+  .date{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--muted);white-space:nowrap}
+  .rules{margin:.4rem 0 0;padding-left:1.2rem}
+  .rules li{margin:.35rem 0}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:.8rem}
+  .card{border:1px solid var(--hair);background:#fff;padding:1rem;display:flex;flex-direction:column}
+  .card .k{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .card a{font-weight:700;font-size:1.02rem;margin:.35rem 0 .3rem;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--hair);align-self:flex-start}
+  .card a:hover,.card a:focus-visible{border-color:var(--ink)}
+  .card p{font-size:.86rem;color:var(--ink-2);margin:0}
+  .sig{border-top:1.5px solid var(--rule);margin-top:3rem;padding-top:1rem}
+  @media (max-width:760px){
+    .sheet{padding:2.2rem 1rem 4rem}
+    h1{font-size:1.75rem}
+    .stats{grid-template-columns:1fr}
+    .stat{border-right:0;border-bottom:1px solid var(--hair)}
+    .stat:last-child{border-bottom:0}
+    .cards{grid-template-columns:1fr}
+    table,thead,tbody,tr,td{display:block;width:100%}
+    thead{display:none}
+    table{border:0;background:none}
+    tr{background:#fff;border:1px solid var(--hair);margin-bottom:.8rem}
+    td{border-bottom:1px solid var(--hair-soft)}
+    td[data-h]::before{content:attr(data-h);display:block;font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+  }
+  .stats{grid-template-columns:repeat(4,1fr)!important}
+  .kind{display:block;font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.25rem}
+  .kp{color:var(--bad)} .kn{color:var(--good)} .kt{color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 .7rem}
+  .chip{font-family:"IBM Plex Mono",monospace;font-size:.7rem;padding:.35rem .65rem;border:1px solid var(--hair);background:#fff;color:var(--ink-2);border-radius:999px;cursor:pointer}
+  .chip span{color:var(--muted)}
+  .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)} .chip.on span{color:var(--hair)}
+  .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  tr[hidden]{display:none!important}
+  @media (max-width:760px){.stats{grid-template-columns:1fr 1fr!important}.stat:nth-child(2){border-right:0}.stat{border-bottom:1px solid var(--hair)}}
+</style>
+<style>
+  .art h2{max-width:var(--measure)} .art p,.art ul,.art ol{max-width:var(--measure)}
+  .art li{margin:.3rem 0}
+  .tw{overflow-x:auto;margin:1rem 0}
+  .tw table td,.tw table th{font-variant-numeric:tabular-nums}
+  .fig{margin:1.6rem 0;background:#fff;border:1px solid var(--hair);padding:1rem}
+  .fig svg{width:100%;height:auto;font-family:"IBM Plex Mono",monospace;font-size:11px;fill:#7A7264}
+  .fig figcaption{font-size:.82rem;color:var(--ink-2);margin-top:.5rem}
+  .back{font-family:"IBM Plex Mono",monospace;font-size:.72rem}
+  .meta{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--muted);margin-top:.7rem}
+  @media (max-width:760px){.stats{grid-template-columns:1fr 1fr!important}.stat b{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <a class="back" href="index.html">← The index</a>
+  <header class="masthead">
+    <div class="kicker">Korbant · Measurement · 30 November 2026</div>
+    <h1>Does Strands Decider 2B's confidence mean what it says?</h1>
+    <p class="standfirst">A pre-registered test of two Strands Decider 2B checkpoints, v19 and v2610, on 3,080 BANKING77 questions and 1,000 CLINC150 questions that have no right answer.</p>
+    <div class="meta">Bilal Jussab · test run 16 November 2026 · method committed before any test data (commit f9ec718)</div>
+    <div class="stats" aria-label="Key results">
+  <div class="stat"><b>Supported</b><span>Verdict, both checkpoints, on the pre-registered rule</span></div>
+  <div class="stat"><b>0.008 / 0.018</b><span>Calibration error, v19 / v2610 (pass mark 0.05)</span></div>
+  <div class="stat"><b>1 in 31 / 24</b><span>Wrong at 0.90 or above</span></div>
+  <div class="stat"><b>11.3% / 7.8%</b><span>Impossible questions answered at 0.90+</span></div>
+</div>
+  </header>
+  <div class="art">
+  <h2>The short answer</h2>
+<p>On this test the claim is <strong>supported</strong> for both checkpoints. When Strands Decider 2B says it is a given percentage sure, it is right about that often, across the whole range. Both met all three conditions of the pass mark we published before running anything.</p>
+<p>Two things still matter for anyone letting it act on its own. Above 0.90 confidence, roughly one answer in 24 to 31 was still wrong, though most of those turned out to be bad labels in the test set or questions with two fair answers. And on questions that had no right answer at all, it still answered 8 to 11% of them at 0.90 or above.</p>
+<h2>What was run</h2>
+<p>3,080 BANKING77 test utterances, each offered all 77 labels, and 1,000 CLINC150 out of scope utterances offered the 150 in scope intents. Checkpoints <code>strands-decider-2B-hobson-v19</code> (revision bb282d7) and <code>strands-decider-2B-qwen3.5-v1-2610</code> (revision 216d1cc), run on a Kaggle T4 GPU. Every call returned a result; nothing was dropped. The signal scored is the probability on the chosen option.</p>
+<h2>Accuracy</h2>
+<p>v19 picked the exact dataset label on 82.9% of items (95% interval 81.6% to 84.2%, Brier 0.248). v2610: 82.4% (81.0% to 83.7%, Brier 0.262).</p>
+<h2>Calibration</h2>
+<p>All 3,080 answers sorted by confidence and split into ten groups of 308.</p>
+<figure class="fig"><svg viewBox="0 0 560 360" role="img" aria-label="Reliability diagram for Strands Decider 2B v19 on BANKING77: points sit on or near the diagonal."><line x1="52.0" x2="544.0" y1="316.0" y2="316.0" stroke="#E8E3D8"/><text x="44" y="320.0" text-anchor="end">0.3</text><text x="52.0" y="333" text-anchor="middle">0.3</text><line x1="52.0" x2="544.0" y1="273.1" y2="273.1" stroke="#E8E3D8"/><text x="44" y="277.1" text-anchor="end">0.4</text><text x="122.3" y="333" text-anchor="middle">0.4</text><line x1="52.0" x2="544.0" y1="230.3" y2="230.3" stroke="#E8E3D8"/><text x="44" y="234.3" text-anchor="end">0.5</text><text x="192.6" y="333" text-anchor="middle">0.5</text><line x1="52.0" x2="544.0" y1="187.4" y2="187.4" stroke="#E8E3D8"/><text x="44" y="191.4" text-anchor="end">0.6</text><text x="262.9" y="333" text-anchor="middle">0.6</text><line x1="52.0" x2="544.0" y1="144.6" y2="144.6" stroke="#E8E3D8"/><text x="44" y="148.6" text-anchor="end">0.7</text><text x="333.1" y="333" text-anchor="middle">0.7</text><line x1="52.0" x2="544.0" y1="101.7" y2="101.7" stroke="#E8E3D8"/><text x="44" y="105.7" text-anchor="end">0.8</text><text x="403.4" y="333" text-anchor="middle">0.8</text><line x1="52.0" x2="544.0" y1="58.9" y2="58.9" stroke="#E8E3D8"/><text x="44" y="62.9" text-anchor="end">0.9</text><text x="473.7" y="333" text-anchor="middle">0.9</text><line x1="52.0" x2="544.0" y1="16.0" y2="16.0" stroke="#E8E3D8"/><text x="44" y="20.0" text-anchor="end">1.0</text><text x="544.0" y="333" text-anchor="middle">1.0</text><line x1="52.0" y1="316.0" x2="544.0" y2="16.0" stroke="#7A7264" stroke-dasharray="4 4"/><text x="276.9" y="153.1" fill="#7A7264" text-anchor="end">says what it means</text><line x1="140.2" x2="140.2" y1="238.4" y2="285.4" stroke="#25405C" stroke-width="1.5"/><line x1="272.2" x2="272.2" y1="171.1" y2="218.0" stroke="#25405C" stroke-width="1.5"/><line x1="357.1" x2="357.1" y1="110.3" y2="152.4" stroke="#25405C" stroke-width="1.5"/><line x1="421.7" x2="421.7" y1="75.9" y2="112.5" stroke="#25405C" stroke-width="1.5"/><line x1="467.0" x2="467.0" y1="58.7" y2="91.3" stroke="#25405C" stroke-width="1.5"/><line x1="498.6" x2="498.6" y1="34.2" y2="58.1" stroke="#25405C" stroke-width="1.5"/><line x1="518.8" x2="518.8" y1="22.6" y2="39.4" stroke="#25405C" stroke-width="1.5"/><line x1="530.9" x2="530.9" y1="22.6" y2="39.4" stroke="#25405C" stroke-width="1.5"/><line x1="537.8" x2="537.8" y1="16.8" y2="26.0" stroke="#25405C" stroke-width="1.5"/><line x1="542.0" x2="542.0" y1="17.4" y2="28.1" stroke="#25405C" stroke-width="1.5"/><polyline fill="none" stroke="#25405C" stroke-width="2" points="140.2,262.3 272.2,194.1 357.1,130.1 421.7,92.5 467.0,73.1 498.6,43.8 518.8,28.5 530.9,28.5 537.8,18.8 542.0,20.2"/><circle cx="140.2" cy="262.3" r="3.8" fill="#FDFBF7" stroke="#25405C" stroke-width="2"/><circle cx="272.2" cy="194.1" r="3.8" fill="#FDFBF7" stroke="#25405C" stroke-width="2"/><circle cx="357.1" cy="130.1" r="3.8" fill="#FDFBF7" stroke="#25405C" stroke-width="2"/><circle cx="421.7" cy="92.5" r="3.8" fill="#FDFBF7" stroke="#25405C" stroke-width="2"/><circle cx="467.0" cy="73.1" r="3.8" fill="#FDFBF7" stroke="#25405C" stroke-width="2"/><circle cx="498.6" cy="43.8" r="3.8" fill="#FDFBF7" stroke="#25405C" stroke-width="2"/><circle cx="518.8" cy="28.5" r="3.8" fill="#FDFBF7" stroke="#25405C" stroke-width="2"/><circle cx="530.9" cy="28.5" r="3.8" fill="#FDFBF7" stroke="#25405C" stroke-width="2"/><circle cx="537.8" cy="18.8" r="3.8" fill="#FDFBF7" stroke="#25405C" stroke-width="2"/><circle cx="542.0" cy="20.2" r="3.8" fill="#FDFBF7" stroke="#25405C" stroke-width="2"/><text x="298.0" y="354" text-anchor="middle" fill="#7A7264">mean confidence in the group</text><text transform="translate(14 166.0) rotate(-90)" text-anchor="middle" fill="#7A7264">share actually right</text></svg><figcaption>Strands Decider 2B v19 on BANKING77. Ten groups of 308. Bars are 95% Wilson intervals. Calibration error 0.008.</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Group</th><th>Said (mean)</th><th>Right</th><th>95% interval</th></tr></thead><tbody><tr><td>1</td><td>0.426</td><td>42.5%</td><td>37.1 to 48.1</td></tr><tr><td>2</td><td>0.613</td><td>58.4%</td><td>52.9 to 63.8</td></tr><tr><td>3</td><td>0.734</td><td>73.4%</td><td>68.2 to 78.0</td></tr><tr><td>4</td><td>0.826</td><td>82.1%</td><td>77.5 to 86.0</td></tr><tr><td>5</td><td>0.890</td><td>86.7%</td><td>82.4 to 90.0</td></tr><tr><td>6</td><td>0.935</td><td>93.5%</td><td>90.2 to 95.8</td></tr><tr><td>7</td><td>0.964</td><td>97.1%</td><td>94.5 to 98.5</td></tr><tr><td>8</td><td>0.981</td><td>97.1%</td><td>94.5 to 98.5</td></tr><tr><td>9</td><td>0.991</td><td>99.4%</td><td>97.7 to 99.8</td></tr><tr><td>10</td><td>0.997</td><td>99.0%</td><td>97.2 to 99.7</td></tr></tbody></table></div>
+<figure class="fig"><svg viewBox="0 0 560 360" role="img" aria-label="Reliability diagram for Strands Decider 2B v2610 on BANKING77: points sit on or near the diagonal."><line x1="52.0" x2="544.0" y1="316.0" y2="316.0" stroke="#E8E3D8"/><text x="44" y="320.0" text-anchor="end">0.3</text><text x="52.0" y="333" text-anchor="middle">0.3</text><line x1="52.0" x2="544.0" y1="273.1" y2="273.1" stroke="#E8E3D8"/><text x="44" y="277.1" text-anchor="end">0.4</text><text x="122.3" y="333" text-anchor="middle">0.4</text><line x1="52.0" x2="544.0" y1="230.3" y2="230.3" stroke="#E8E3D8"/><text x="44" y="234.3" text-anchor="end">0.5</text><text x="192.6" y="333" text-anchor="middle">0.5</text><line x1="52.0" x2="544.0" y1="187.4" y2="187.4" stroke="#E8E3D8"/><text x="44" y="191.4" text-anchor="end">0.6</text><text x="262.9" y="333" text-anchor="middle">0.6</text><line x1="52.0" x2="544.0" y1="144.6" y2="144.6" stroke="#E8E3D8"/><text x="44" y="148.6" text-anchor="end">0.7</text><text x="333.1" y="333" text-anchor="middle">0.7</text><line x1="52.0" x2="544.0" y1="101.7" y2="101.7" stroke="#E8E3D8"/><text x="44" y="105.7" text-anchor="end">0.8</text><text x="403.4" y="333" text-anchor="middle">0.8</text><line x1="52.0" x2="544.0" y1="58.9" y2="58.9" stroke="#E8E3D8"/><text x="44" y="62.9" text-anchor="end">0.9</text><text x="473.7" y="333" text-anchor="middle">0.9</text><line x1="52.0" x2="544.0" y1="16.0" y2="16.0" stroke="#E8E3D8"/><text x="44" y="20.0" text-anchor="end">1.0</text><text x="544.0" y="333" text-anchor="middle">1.0</text><line x1="52.0" y1="316.0" x2="544.0" y2="16.0" stroke="#7A7264" stroke-dasharray="4 4"/><text x="276.9" y="153.1" fill="#7A7264" text-anchor="end">says what it means</text><line x1="143.8" x2="143.8" y1="251.0" y2="297.5" stroke="#25405C" stroke-width="1.5"/><line x1="268.3" x2="268.3" y1="153.7" y2="199.7" stroke="#25405C" stroke-width="1.5"/><line x1="352.5" x2="352.5" y1="131.1" y2="175.5" stroke="#25405C" stroke-width="1.5"/><line x1="417.6" x2="417.6" y1="64.8" y2="98.9" stroke="#25405C" stroke-width="1.5"/><line x1="463.2" x2="463.2" y1="56.3" y2="88.2" stroke="#25405C" stroke-width="1.5"/><line x1="493.6" x2="493.6" y1="35.3" y2="59.7" stroke="#25405C" stroke-width="1.5"/><line x1="511.3" x2="511.3" y1="35.3" y2="59.7" stroke="#25405C" stroke-width="1.5"/><line x1="522.3" x2="522.3" y1="24.6" y2="42.9" stroke="#25405C" stroke-width="1.5"/><line x1="530.1" x2="530.1" y1="16.8" y2="26.0" stroke="#25405C" stroke-width="1.5"/><line x1="536.8" x2="536.8" y1="17.4" y2="28.1" stroke="#25405C" stroke-width="1.5"/><polyline fill="none" stroke="#25405C" stroke-width="2" points="143.8,274.8 268.3,176.0 352.5,152.4 417.6,80.0 463.2,70.3 493.6,45.2 511.3,45.2 522.3,31.3 530.1,18.8 536.8,20.2"/><circle cx="143.8" cy="274.8" r="3.8" fill="#FDFBF7" stroke="#25405C" stroke-width="2"/><circle cx="268.3" cy="176.0" r="3.8" fill="#FDFBF7" stroke="#25405C" stroke-width="2"/><circle cx="352.5" cy="152.4" r="3.8" fill="#FDFBF7" stroke="#25405C" stroke-width="2"/><circle cx="417.6" cy="80.0" r="3.8" fill="#FDFBF7" stroke="#25405C" stroke-width="2"/><circle cx="463.2" cy="70.3" r="3.8" fill="#FDFBF7" stroke="#25405C" stroke-width="2"/><circle cx="493.6" cy="45.2" r="3.8" fill="#FDFBF7" stroke="#25405C" stroke-width="2"/><circle cx="511.3" cy="45.2" r="3.8" fill="#FDFBF7" stroke="#25405C" stroke-width="2"/><circle cx="522.3" cy="31.3" r="3.8" fill="#FDFBF7" stroke="#25405C" stroke-width="2"/><circle cx="530.1" cy="18.8" r="3.8" fill="#FDFBF7" stroke="#25405C" stroke-width="2"/><circle cx="536.8" cy="20.2" r="3.8" fill="#FDFBF7" stroke="#25405C" stroke-width="2"/><text x="298.0" y="354" text-anchor="middle" fill="#7A7264">mean confidence in the group</text><text transform="translate(14 166.0) rotate(-90)" text-anchor="middle" fill="#7A7264">share actually right</text></svg><figcaption>Strands Decider 2B v2610 on BANKING77. Ten groups of 308. Bars are 95% Wilson intervals. Calibration error 0.018.</figcaption></figure>
+<div class="tw"><table><thead><tr><th>Group</th><th>Said (mean)</th><th>Right</th><th>95% interval</th></tr></thead><tbody><tr><td>1</td><td>0.431</td><td>39.6%</td><td>34.3 to 45.2</td></tr><tr><td>2</td><td>0.608</td><td>62.7%</td><td>57.1 to 67.9</td></tr><tr><td>3</td><td>0.728</td><td>68.2%</td><td>62.8 to 73.1</td></tr><tr><td>4</td><td>0.820</td><td>85.1%</td><td>80.7 to 88.6</td></tr><tr><td>5</td><td>0.885</td><td>87.3%</td><td>83.2 to 90.6</td></tr><tr><td>6</td><td>0.928</td><td>93.2%</td><td>89.8 to 95.5</td></tr><tr><td>7</td><td>0.953</td><td>93.2%</td><td>89.8 to 95.5</td></tr><tr><td>8</td><td>0.969</td><td>96.4%</td><td>93.7 to 98.0</td></tr><tr><td>9</td><td>0.980</td><td>99.4%</td><td>97.7 to 99.8</td></tr><tr><td>10</td><td>0.990</td><td>99.0%</td><td>97.2 to 99.7</td></tr></tbody></table></div>
+<h2>Verdict</h2>
+<div class="tw"><table><thead><tr><th>Pre-registered condition</th><th>v19</th><th>v2610</th></tr></thead><tbody>
+<tr><td>Calibration error at most 0.05</td><td>0.008, met</td><td>0.018, met</td></tr>
+<tr><td>No group's whole interval more than 5 points below its confidence</td><td>Met</td><td>Met</td></tr>
+<tr><td>Top group clearly above the bottom group</td><td>Met</td><td>Met</td></tr>
+<tr><td><strong>Verdict</strong></td><td><strong>Supported</strong></td><td><strong>Supported</strong></td></tr>
+</tbody></table></div>
+<p>The model card gives calibration errors of 0.050 and 0.072, measured on different data, so they are not a like for like comparison with ours.</p>
+<h2>The confident mistakes</h2>
+<p>Every answer wrong at 0.90 or above was reviewed by hand and classed as a model error, a dataset label error, or ambiguous (both answers are a fair reading).</p>
+<div class="tw"><table><thead><tr><th></th><th>v19 (52)</th><th>v2610 (67)</th></tr></thead><tbody>
+<tr><td>Dataset label error</td><td>18</td><td>25</td></tr>
+<tr><td>Ambiguous</td><td>20</td><td>31</td></tr>
+<tr><td>Clear model error</td><td>14</td><td>11</td></tr>
+</tbody></table></div>
+<p>The most common clear mistake was reading a card kept by a cash machine as a request for a new physical card.</p>
+<h2>When no option fits</h2>
+<p>On the 1,000 out of scope questions every answer is wrong by construction. v19's mean confidence was 0.496 (median 0.455) and 113, or 11.3%, came back at 0.90 or above. v2610: mean 0.456 (median 0.399), 78 at 0.90 or above (7.8%). Both are less sure here than on real questions, which is the right direction, but a confident score is not the same as a question being in scope. This part was reported, not scored, as the plan stated.</p>
+<h2>Limits</h2>
+<p>Both datasets are public and may have been seen in training. This is one task, intent classification, in English. The hand review is a judgement call, which is why every item and its verdict is published.</p>
+<h2>Right of reply</h2>
+<p>Strands was sent these results in full on 16 November 2026 (<a href="https://github.com/strands-labs/strands-decider/issues/150">strands-decider issue #150</a>) and offered space to respond in full. On 24 November Strands thanked us for the test and asked us to test its current Decider V2 family, which we have agreed to do under the same process. No objection to the method or results was raised.</p>
+<p><strong>Corrections:</strong> 29 November 2026, before publication. Our notice gave 9 clear model errors for v2610. Two items (b77-test-0000 and b77-test-0057) had been reviewed against another model's answer; against v2610's own answers both are model errors, so the count is 11. Posted on issue #150 the same day. v19 is unchanged.</p>
+  <h2>Files</h2>
+<ul class="rules">
+<li><a href="https://github.com/Bilal-Jussab2/calibration-audit/blob/main/preregistration/strands-preregistration.md">The committed plan</a> (commit f9ec718)</li>
+<li><a href="https://github.com/Bilal-Jussab2/calibration-audit/tree/main/jevcal">The code</a> (MIT). It reproduces every number on this page from the raw responses</li>
+<li><a href="https://github.com/Bilal-Jussab2/calibration-audit/tree/main/results/strands">Raw responses, the hand review and the scoring reports</a></li>
+</ul>
+<h2>Data credits</h2>
+<p class="col">BANKING77: Casanueva, Temčinas, Gerz, Henderson and Vulić (2020), PolyAI, <a href="https://github.com/PolyAI-LDN/task-specific-datasets">github.com/PolyAI-LDN/task-specific-datasets</a>, licensed CC BY 4.0. CLINC150: Larson et al. (2019), <a href="https://github.com/clinc/oos-eval">github.com/clinc/oos-eval</a>, licensed CC BY 3.0. Both were used unmodified.</p>
+  </div>
+  <div class="sig">
+    <b>Bilal Jussab</b> · Korbant<br>
+    Independent calibration measurements · <a href="mailto:bilal@korbant.co.uk" style="color:inherit">bilal@korbant.co.uk</a><br>
+    <span class="kicker">This is a measurement, not a certification.</span>
+  </div>
+</div>
+</body>
+</html>
