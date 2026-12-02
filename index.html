@@ -93,10 +93,10 @@
     <h1>Does the confidence score mean what it says?</h1>
     <p class="standfirst">AI systems attach a confidence score to their answers, and software uses it to decide what a person checks and what goes straight through. This index records what each maker says about that score, and whether anyone has published evidence that it holds.</p>
     <div class="stats" aria-label="Summary">
-      <div class="stat"><b>32</b><span>Systems listed</span></div>
-      <div class="stat"><b>8</b><span>Makers who say the score is a probability of being right</span></div>
-      <div class="stat"><b>1 of 32</b><span>Makers who publish evidence that it is</span></div>
-      <div class="stat"><b>3</b><span>Measured independently</span></div>
+      <div class="stat"><b>33</b><span>Systems listed</span></div>
+      <div class="stat"><b>9</b><span>Makers who say the score is a probability of being right</span></div>
+      <div class="stat"><b>2 of 33</b><span>Makers who publish evidence that it is</span></div>
+      <div class="stat"><b>4</b><span>Measured independently</span></div>
     </div>
   </header>
 
@@ -126,6 +126,13 @@
         <td data-h="Evidence published"><span class="tag done">Published by maker</span><span class="note">Self-reported on JevBench v1: calibration error 0.052; <q>answers at a confidence of 0.9 or more are right about 95% of the time</q> on unseen short classification tasks. Not yet checked independently.</span></td>
         <td data-h="Independent measurement"><span class="tag done">Published</span><span class="note"><a href="strands.html">Korbant test</a> (30 Nov 2026, <a href="https://github.com/Bilal-Jussab2/calibration-audit/blob/main/preregistration/strands-preregistration.md">pre-registered</a>): calibration error 0.008 (v19) and 0.018 (v2610) on BANKING77, both within the pass mark. Supported.</span></td>
         <td data-h="Checked"><span class="date">30 Nov 2026</span></td>
+      </tr>
+      <tr data-cat="intent" data-kind="P">
+        <td data-h="System"><span class="sys">Mapika decider-2b</span><span class="maker">Mapika (open source)</span></td>
+        <td data-h="What the maker says"><span class="kind kp">Says it is a probability of being right</span><q>Typed decisions with calibrated probabilities in one forward pass.</q><a class="src" href="https://huggingface.co/Mapika/decider-2b">huggingface.co/Mapika</a></td>
+        <td data-h="Evidence published"><span class="tag done">Published by maker</span><span class="note">Self-reported for an earlier version (v6): calibration error 0.020 on BANKING77 and 0.058 on CLINC.</span></td>
+        <td data-h="Independent measurement"><span class="tag done">Published</span><span class="note"><a href="mapika.html">Korbant test</a> (2 Dec 2026, <a href="https://github.com/Bilal-Jussab2/calibration-audit/blob/main/preregistration/mapika-preregistration.md">pre-registered</a>): calibration error 0.015 (v11), supported; 0.226 (v12, main), underconfident, not supported. Same accuracy.</span></td>
+        <td data-h="Checked"><span class="date">2 Dec 2026</span></td>
       </tr>
       <tr data-cat="intent" data-kind="P">
         <td data-h="System"><span class="sys">Microsoft-Decision-1</span><span class="maker">Microsoft</span></td>
