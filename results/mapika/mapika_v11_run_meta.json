@@ -1,0 +1,12 @@
+{
+ "audit": "mapika",
+ "adapter": "mapika",
+ "checkpoint": [
+  "Mapika/decider-2b",
+  "998c591fe4efe2938fba456f94fc9884541700ec"
+ ],
+ "prereg_commit": "8207f3e3d642981089c233e1e48699a184e83a17",
+ "device": "cuda",
+ "python": "3.13.16",
+ "platform": "Linux-6.18.55+-x86_64-with-glibc2.39"
+}
