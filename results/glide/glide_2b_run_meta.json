@@ -1,0 +1,12 @@
+{
+ "audit": "glide",
+ "adapter": "glide",
+ "checkpoint": [
+  "fastino/GLiDE-2B",
+  "742ba093a930f229c0e01622aa1c421dc9e2b70b"
+ ],
+ "prereg_commit": "6123d3c3b2e3f0e6c723a9b23643660f8015b778",
+ "device": "cuda",
+ "python": "3.13.16",
+ "platform": "Linux-6.18.55+-x86_64-with-glibc2.39"
+}

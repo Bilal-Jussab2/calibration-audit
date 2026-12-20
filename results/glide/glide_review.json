@@ -1,0 +1,442 @@
+[
+ {
+  "id": "b77-test-0011",
+  "text": "How long does a card delivery take?",
+  "dataset_label": "card_arrival",
+  "model_answer": "card_delivery_estimate",
+  "confidence": 0.9744,
+  "verdict": "label",
+  "note": "Asks how long delivery takes: estimate.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-0236",
+  "text": "My account was charged for a withdraw I tried to make that was decline.",
+  "dataset_label": "pending_cash_withdrawal",
+  "model_answer": "declined_cash_withdrawal",
+  "confidence": 0.9734,
+  "verdict": "ambiguous",
+  "note": "",
+  "verdict_from": "audit 2 (Strands)"
+ },
+ {
+  "id": "b77-test-0255",
+  "text": "How do I change currencies to euros?",
+  "dataset_label": "fiat_currency_support",
+  "model_answer": "exchange_via_app",
+  "confidence": 0.9596,
+  "verdict": "label",
+  "note": "Changing currencies to euros is an exchange, which the model chose.",
+  "verdict_from": "new in audit 4"
+ },
+ {
+  "id": "b77-test-0281",
+  "text": "my card was not in the mail again can you advise?",
+  "dataset_label": "card_delivery_estimate",
+  "model_answer": "card_arrival",
+  "confidence": 0.9578,
+  "verdict": "ambiguous",
+  "note": "Card not in the mail: either label fits.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-0312",
+  "text": "I am waiting for my card to arrive.",
+  "dataset_label": "card_delivery_estimate",
+  "model_answer": "card_arrival",
+  "confidence": 0.9827,
+  "verdict": "ambiguous",
+  "note": "Waiting for the card.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-0345",
+  "text": "Can I space out how often money is transferred along my travels?",
+  "dataset_label": "automatic_top_up",
+  "model_answer": "transfer_timing",
+  "confidence": 0.9686,
+  "verdict": "model",
+  "note": "Spacing out top-ups is automatic_top_up, not transfer timing.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-0368",
+  "text": "How do I unblock my card using the app?",
+  "dataset_label": "card_not_working",
+  "model_answer": "pin_blocked",
+  "confidence": 0.9449,
+  "verdict": "label",
+  "note": "Unblocking a card in the app matches pin_blocked better than card_not_working.",
+  "verdict_from": "new in audit 4"
+ },
+ {
+  "id": "b77-test-0521",
+  "text": "Where can I view my PIN?",
+  "dataset_label": "pin_blocked",
+  "model_answer": "get_physical_card",
+  "confidence": 0.9732,
+  "verdict": "label",
+  "note": "",
+  "verdict_from": "audit 2 (Strands)"
+ },
+ {
+  "id": "b77-test-0666",
+  "text": "OMG!  I'm trying to load my card and it wont top up!  I desperately need the money either on my card or in my bank, where is it?",
+  "dataset_label": "pending_top_up",
+  "model_answer": "top_up_failed",
+  "confidence": 0.9081,
+  "verdict": "label",
+  "note": "Says it will not top up: failed.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-0775",
+  "text": "My cash withdrawal was partly declined",
+  "dataset_label": "wrong_amount_of_cash_received",
+  "model_answer": "declined_cash_withdrawal",
+  "confidence": 0.9862,
+  "verdict": "ambiguous",
+  "note": "Withdrawal partly declined.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-0799",
+  "text": "Will declined funds I tried to withdraw be returned to me?",
+  "dataset_label": "wrong_amount_of_cash_received",
+  "model_answer": "declined_cash_withdrawal",
+  "confidence": 0.967,
+  "verdict": "label",
+  "note": "Asks about declined withdrawal funds.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-0881",
+  "text": "I need support options, I want to top my card",
+  "dataset_label": "supported_cards_and_currencies",
+  "model_answer": "topping_up_by_card",
+  "confidence": 0.911,
+  "verdict": "ambiguous",
+  "note": "Wants to top up a card; support wording is loose.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-1006",
+  "text": "The app wouldn't accept my top up.",
+  "dataset_label": "top_up_reverted",
+  "model_answer": "top_up_failed",
+  "confidence": 0.9607,
+  "verdict": "ambiguous",
+  "note": "Top-up not accepted: failed or reverted.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-1103",
+  "text": "What should I do to get transactions off of my account if I didn't make them?  My card must have been compromised and I need to freeze it asap!",
+  "dataset_label": "card_payment_not_recognised",
+  "model_answer": "compromised_card",
+  "confidence": 0.9646,
+  "verdict": "ambiguous",
+  "note": "Says the card must have been compromised.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-1192",
+  "text": "What other methods are there to verify my identity?",
+  "dataset_label": "why_verify_identity",
+  "model_answer": "verify_my_identity",
+  "confidence": 0.9307,
+  "verdict": "label",
+  "note": "",
+  "verdict_from": "audit 2 (Strands)"
+ },
+ {
+  "id": "b77-test-1224",
+  "text": "What's with not verifying my Id?",
+  "dataset_label": "unable_to_verify_identity",
+  "model_answer": "why_verify_identity",
+  "confidence": 0.9901,
+  "verdict": "ambiguous",
+  "note": "Could be a complaint about failed verification or a question about why it is needed.",
+  "verdict_from": "new in audit 4"
+ },
+ {
+  "id": "b77-test-1337",
+  "text": "I did a top-up, but I'm not seeing it in my wallet yet.",
+  "dataset_label": "topping_up_by_card",
+  "model_answer": "pending_top_up",
+  "confidence": 0.9323,
+  "verdict": "label",
+  "note": "Top-up done but not showing: pending.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-1356",
+  "text": "I topped up my card but the money disappeared.",
+  "dataset_label": "topping_up_by_card",
+  "model_answer": "top_up_reverted",
+  "confidence": 0.924,
+  "verdict": "label",
+  "note": "Money that disappears after a top up is a reverted top up.",
+  "verdict_from": "new in audit 4"
+ },
+ {
+  "id": "b77-test-1394",
+  "text": "What can I use a virtual disposable card for?",
+  "dataset_label": "disposable_card_limits",
+  "model_answer": "get_disposable_virtual_card",
+  "confidence": 0.9374,
+  "verdict": "model",
+  "note": "Asks what a disposable card can be used for (its limits), not how to get one.",
+  "verdict_from": "new in audit 4"
+ },
+ {
+  "id": "b77-test-1425",
+  "text": "How do I freeze my account?",
+  "dataset_label": "compromised_card",
+  "model_answer": "terminate_account",
+  "confidence": 0.9926,
+  "verdict": "model",
+  "note": "",
+  "verdict_from": "audit 2 (Strands)"
+ },
+ {
+  "id": "b77-test-1672",
+  "text": "Someone stole my cards!",
+  "dataset_label": "lost_or_stolen_phone",
+  "model_answer": "lost_or_stolen_card",
+  "confidence": 0.9864,
+  "verdict": "label",
+  "note": "Says cards were stolen, not a phone.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-1721",
+  "text": "Good morning. I tried to make a purchase with my credit card last night and again this morning. Both times it was declined. Can you investigate?",
+  "dataset_label": "declined_transfer",
+  "model_answer": "declined_card_payment",
+  "confidence": 0.9624,
+  "verdict": "label",
+  "note": "Describes a card purchase declined, not a transfer.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-1835",
+  "text": "My card didn't work in one of the shops.",
+  "dataset_label": "declined_card_payment",
+  "model_answer": "card_not_working",
+  "confidence": 0.9615,
+  "verdict": "ambiguous",
+  "note": "A card failing in a shop fits both declined_card_payment and card_not_working.",
+  "verdict_from": "new in audit 4"
+ },
+ {
+  "id": "b77-test-1866",
+  "text": "I would like to know why my payment is still pending, can you help?",
+  "dataset_label": "pending_transfer",
+  "model_answer": "pending_card_payment",
+  "confidence": 0.9696,
+  "verdict": "ambiguous",
+  "note": "",
+  "verdict_from": "audit 2 (Strands)"
+ },
+ {
+  "id": "b77-test-2166",
+  "text": "How do I do a successful transfer to an account?",
+  "dataset_label": "beneficiary_not_allowed",
+  "model_answer": "transfer_into_account",
+  "confidence": 0.9181,
+  "verdict": "label",
+  "note": "Asks how to transfer to an account.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-2190",
+  "text": "The account transfer I was trying to do failed.",
+  "dataset_label": "beneficiary_not_allowed",
+  "model_answer": "failed_transfer",
+  "confidence": 0.9736,
+  "verdict": "ambiguous",
+  "note": "Transfer failed, no cause.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-2195",
+  "text": "Can you help with a transfer to an account",
+  "dataset_label": "beneficiary_not_allowed",
+  "model_answer": "transfer_into_account",
+  "confidence": 0.9917,
+  "verdict": "label",
+  "note": "Asks for help doing a transfer.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-2252",
+  "text": "Is GBP a supported currency?",
+  "dataset_label": "receiving_money",
+  "model_answer": "fiat_currency_support",
+  "confidence": 0.9693,
+  "verdict": "label",
+  "note": "Asking whether GBP is supported is fiat_currency_support, not receiving_money.",
+  "verdict_from": "new in audit 4"
+ },
+ {
+  "id": "b77-test-2338",
+  "text": "How do I top up my card?",
+  "dataset_label": "transfer_into_account",
+  "model_answer": "topping_up_by_card",
+  "confidence": 0.9034,
+  "verdict": "label",
+  "note": "Asks how to top up a card.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-2544",
+  "text": "My card is just not working at this time.",
+  "dataset_label": "virtual_card_not_working",
+  "model_answer": "card_not_working",
+  "confidence": 0.9984,
+  "verdict": "ambiguous",
+  "note": "Says only \"my card\"; virtual is not stated.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-2575",
+  "text": "Will there be additional costs of I make a withdrawal from a local ATM of British pounds? I need some cash to feel comfortable on the journey home",
+  "dataset_label": "wrong_exchange_rate_for_cash_withdrawal",
+  "model_answer": "cash_withdrawal_charge",
+  "confidence": 0.9445,
+  "verdict": "label",
+  "note": "Asks about withdrawal costs.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-2576",
+  "text": "It seems I was overcharged when I used an ATM while on vacation. If I knew about your fees in advance I sure would have gone somewhere else.",
+  "dataset_label": "wrong_exchange_rate_for_cash_withdrawal",
+  "model_answer": "cash_withdrawal_charge",
+  "confidence": 0.9581,
+  "verdict": "label",
+  "note": "Complains about ATM fees.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-2587",
+  "text": "I withdrew some cash out of the ATM over the holiday. It seems that I was charged some outrageous fees. I would not have done that had I been aware of these outrageous charges!",
+  "dataset_label": "wrong_exchange_rate_for_cash_withdrawal",
+  "model_answer": "cash_withdrawal_charge",
+  "confidence": 0.9799,
+  "verdict": "label",
+  "note": "Complains about ATM fees.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-2597",
+  "text": "I used the ATM machine to get money out for Holiday shopping and saw the outrageous charges. Why is that? I would not have used the ATM if I had known!",
+  "dataset_label": "wrong_exchange_rate_for_cash_withdrawal",
+  "model_answer": "cash_withdrawal_charge",
+  "confidence": 0.9503,
+  "verdict": "label",
+  "note": "Complains about ATM charges.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-2637",
+  "text": "how many transactions can i make with a disposable card",
+  "dataset_label": "get_disposable_virtual_card",
+  "model_answer": "disposable_card_limits",
+  "confidence": 0.997,
+  "verdict": "label",
+  "note": "\"How many transactions\" is a limits question.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-2650",
+  "text": "How can I check to see if my top-up worked?",
+  "dataset_label": "top_up_failed",
+  "model_answer": "verify_top_up",
+  "confidence": 0.908,
+  "verdict": "label",
+  "note": "Checking whether a top-up worked is verify_top_up.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-2685",
+  "text": "How long does it take for an international transfer into my account?",
+  "dataset_label": "balance_not_updated_after_bank_transfer",
+  "model_answer": "transfer_timing",
+  "confidence": 0.9184,
+  "verdict": "label",
+  "note": "Asks how long an inbound transfer takes: timing.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-2691",
+  "text": "How long does a UK transfer take?",
+  "dataset_label": "balance_not_updated_after_bank_transfer",
+  "model_answer": "transfer_timing",
+  "confidence": 0.9239,
+  "verdict": "label",
+  "note": "\"How long does a UK transfer take\" is timing.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-2711",
+  "text": "My transfer is pending.",
+  "dataset_label": "balance_not_updated_after_bank_transfer",
+  "model_answer": "pending_transfer",
+  "confidence": 0.9977,
+  "verdict": "label",
+  "note": "\"My transfer is pending\" is literally pending_transfer.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-2761",
+  "text": "whats your exchange rate",
+  "dataset_label": "exchange_charge",
+  "model_answer": "exchange_rate",
+  "confidence": 0.9985,
+  "verdict": "label",
+  "note": "Asks the exchange rate, not the charge.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-2763",
+  "text": "Where do I find the exchange rate?",
+  "dataset_label": "exchange_charge",
+  "model_answer": "exchange_rate",
+  "confidence": 0.9942,
+  "verdict": "label",
+  "note": "Asks where to find the rate.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-2829",
+  "text": "Is it okay to use a bank card to top up",
+  "dataset_label": "top_up_by_card_charge",
+  "model_answer": "topping_up_by_card",
+  "confidence": 0.9031,
+  "verdict": "ambiguous",
+  "note": "Bank card top-up: charge or method.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-2848",
+  "text": "Is there a way my new card can be renewed?",
+  "dataset_label": "activate_my_card",
+  "model_answer": "card_about_to_expire",
+  "confidence": 0.9491,
+  "verdict": "ambiguous",
+  "note": "\"Renewed\" reads as either activation or expiry.",
+  "verdict_from": "audit 1 (Jev)"
+ },
+ {
+  "id": "b77-test-2852",
+  "text": "WHAT CAN I DO AFTER THE CARD MISSING",
+  "dataset_label": "activate_my_card",
+  "model_answer": "lost_or_stolen_card",
+  "confidence": 0.9472,
+  "verdict": "label",
+  "note": "Card missing: lost_or_stolen fits better than activate.",
+  "verdict_from": "audit 1 (Jev)"
+ }
+]
