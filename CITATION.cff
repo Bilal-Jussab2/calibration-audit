@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these results or this code, please cite the audit page you used, or this repository."
+title: "Korbant calibration audits: pre-registered tests of whether AI confidence scores mean what they say"
+authors:
+  - family-names: Jussab
+    given-names: Bilal
+    affiliation: Korbant
+type: software
+license: MIT
+url: "https://audit.korbant.co.uk"
+repository-code: "https://github.com/Bilal-Jussab2/calibration-audit"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24690699
+    description: "Audit #2, Strands Decider 2B (archived results)"
+keywords:
+  - confidence scores
+  - AI audit
+  - pre-registration
