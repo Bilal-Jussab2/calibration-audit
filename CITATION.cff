@@ -13,6 +13,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24690699
     description: "Audit #2, Strands Decider 2B (archived results)"
+  - type: doi
+    value: 10.5281/zenodo.25450287
+    description: "Audit #3, Mapika decider-2b (archived results)"
 keywords:
   - confidence scores
   - AI audit
