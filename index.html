@@ -93,10 +93,10 @@
     <h1>Does the confidence score mean what it says?</h1>
     <p class="standfirst">AI systems attach a confidence score to their answers, and software uses it to decide what a person checks and what goes straight through. This index records what each maker says about that score, and whether anyone has published evidence that it holds.</p>
     <div class="stats" aria-label="Summary">
-      <div class="stat"><b>33</b><span>Systems listed</span></div>
-      <div class="stat"><b>9</b><span>Makers who say the score is a probability of being right</span></div>
-      <div class="stat"><b>2 of 33</b><span>Makers who publish evidence that it is</span></div>
-      <div class="stat"><b>4</b><span>Measured independently</span></div>
+      <div class="stat"><b>34</b><span>Systems listed</span></div>
+      <div class="stat"><b>10</b><span>Makers who say the score is a probability of being right</span></div>
+      <div class="stat"><b>3 of 34</b><span>Makers who publish evidence that it is</span></div>
+      <div class="stat"><b>5</b><span>Measured independently</span></div>
     </div>
   </header>
 
@@ -133,6 +133,13 @@
         <td data-h="Evidence published"><span class="tag done">Published by maker</span><span class="note">Self-reported for an earlier version (v6): calibration error 0.020 on BANKING77 and 0.058 on CLINC.</span></td>
         <td data-h="Independent measurement"><span class="tag done">Published</span><span class="note"><a href="mapika.html">Korbant test</a> (2 Dec 2026, <a href="https://github.com/Bilal-Jussab2/calibration-audit/blob/main/preregistration/mapika-preregistration.md">pre-registered</a>): calibration error 0.015 (v11), supported; 0.226 (v12, main), underconfident, not supported. Same accuracy.</span></td>
         <td data-h="Checked"><span class="date">2 Dec 2026</span></td>
+      </tr>
+      <tr data-cat="intent" data-kind="P">
+        <td data-h="System"><span class="sys">GLiDE-2B</span><span class="maker">Fastino (open weights)</span></td>
+        <td data-h="What the maker says"><span class="kind kp">Says it is a probability of being right</span>Returns a probability for each option, and says thresholds should be set on your own data.<a class="src" href="https://huggingface.co/fastino/GLiDE-2B">huggingface.co/fastino</a></td>
+        <td data-h="Evidence published"><span class="tag done">Published by maker</span><span class="note">The paper (arXiv 2611.26509) reports a calibration error of 2.0% to 2.1% for the 27B models. No figure for the 2B model.</span></td>
+        <td data-h="Independent measurement"><span class="tag done">Published</span><span class="note"><a href="glide.html">Korbant test</a> (20 Dec 2026, <a href="https://github.com/Bilal-Jussab2/calibration-audit/blob/main/preregistration/glide-preregistration.md">pre-registered</a>): calibration error 0.005 on BANKING77, supported. The separate confidence field (0.057) does not meet the pass mark.</span></td>
+        <td data-h="Checked"><span class="date">20 Dec 2026</span></td>
       </tr>
       <tr data-cat="intent" data-kind="P">
         <td data-h="System"><span class="sys">Microsoft-Decision-1</span><span class="maker">Microsoft</span></td>

@@ -16,6 +16,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25450287
     description: "Audit #3, Mapika decider-2b (archived results)"
+  - type: doi
+    value: 10.5281/zenodo.25450993
+    description: "Audit #4, Fastino GLiDE-2B (archived results)"
 keywords:
   - confidence scores
   - AI audit
